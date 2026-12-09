@@ -1,0 +1,32 @@
+services:
+  gateway:
+    build:
+      context: .
+      target: gateway
+    environment:
+      KEY_ROOT: /keys
+    volumes:
+      - keys:/keys:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  runner:
+    build:
+      context: .
+      target: runner
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      KEY_ROOT: /keys
+      OUTPUT_ROOT: /results
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    volumes:
+      - keys:/keys
+      - ./results:/results
+    depends_on:
+      gateway:
+        condition: service_healthy
+volumes:
+  keys:

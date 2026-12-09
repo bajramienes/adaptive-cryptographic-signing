@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="566" viewBox="0 0 900 566" role="img" aria-labelledby="title">
+<title id="title">Adaptive cryptographic signing in containerized edge systems</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#466581"/></marker></defs>
+<style>
+text{font-family:Arial,sans-serif;fill:#16304b} .title{font-size:28px;font-weight:bold}.sub{font-size:17px}.label{font-size:20px;font-weight:bold}.note{font-size:16px}.edge{fill:none;stroke:#466581;stroke-width:2;marker-end:url(#arrow)}.box{stroke:#a0b6c8;stroke-width:1.5}.panel{stroke:#a0b6c8;stroke-width:1.5;stroke-dasharray:7 5}
+</style>
+<rect width="900" height="566" fill="white"/>
+<text x="450" y="42" text-anchor="middle" class="title">Adaptive cryptographic signing</text>
+<rect x="26" y="64" width="848" height="119" rx="12" fill="#f3f7fb" class="panel"/>
+<text x="48" y="91" class="sub" font-weight="bold">SIMULATION AND TRAINING</text>
+<rect x="48" y="104" width="270" height="59" rx="7" fill="white" class="box"/>
+<text x="183" y="128" text-anchor="middle" class="label">Queue simulator</text><text x="183" y="150" text-anchor="middle" class="note">Synthetic arrival traces</text>
+<path d="M318 134H365" class="edge"/>
+<rect x="368" y="104" width="250" height="59" rx="7" fill="white" class="box"/>
+<text x="493" y="128" text-anchor="middle" class="label">Continuous control</text><text x="493" y="150" text-anchor="middle" class="note">PPO · SAC · TD3</text>
+<path d="M618 134H665" class="edge"/>
+<rect x="669" y="104" width="179" height="59" rx="7" fill="white" class="box"/>
+<text x="758" y="140" text-anchor="middle" class="label">Saved policies</text>
+<rect x="26" y="207" width="848" height="335" rx="12" fill="#eef8f5" class="panel"/>
+<text x="48" y="236" class="sub" font-weight="bold">DOCKER EVALUATION</text>
+<path d="M758 163V255H619" class="edge"/>
+<rect x="333" y="227" width="283" height="87" rx="7" fill="white" class="box"/>
+<text x="474" y="253" text-anchor="middle" class="label">Signing scheduler</text>
+<text x="474" y="275" text-anchor="middle" class="note">Policy or baseline chooses wait time</text>
+<text x="474" y="298" text-anchor="middle" class="note">Shared maximum queue age</text>
+<path d="M384 347V317" class="edge"/><path d="M527 314V347" class="edge"/>
+<rect x="48" y="350" width="217" height="74" rx="7" fill="white" class="box"/>
+<text x="156" y="379" text-anchor="middle" class="label">Telemetry replay</text><text x="156" y="403" text-anchor="middle" class="note">Held-out traffic traces</text>
+<path d="M265 387H329" class="edge"/>
+<rect x="333" y="350" width="283" height="74" rx="7" fill="white" class="box"/>
+<text x="474" y="379" text-anchor="middle" class="label">Message queue and signer</text><text x="474" y="403" text-anchor="middle" class="note">Ed25519 signature per batch</text>
+<path d="M616 387H672" class="edge"/>
+<rect x="676" y="350" width="172" height="74" rx="7" fill="white" class="box"/>
+<text x="762" y="379" text-anchor="middle" class="label">Edge gateway</text><text x="762" y="403" text-anchor="middle" class="note">Verify then release</text>
+<path d="M762 424V448" class="edge"/>
+<rect x="48" y="452" width="800" height="62" rx="7" fill="white" class="box"/>
+<text x="448" y="478" text-anchor="middle" class="label">Performance metrics</text>
+<text x="448" y="500" text-anchor="middle" class="note">CPU time · deadline misses · signatures per 1,000 messages · p95 verification latency</text>
+</svg>
